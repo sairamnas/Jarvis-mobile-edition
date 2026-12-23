@@ -10,9 +10,7 @@ const chat=document.getElementById('chat');
 const input=document.getElementById('msg');
 const micBtn=document.getElementById('mic-btn');
 // ===== 3. GEMINI BRAIN (auto-fallback) =====
-async function callGemini(p){
-
-let lastErr;
+async function callGemini(p){ let lastErr;
 for(const m of MODELS){
 try{
 const res=await fetch(
@@ -47,16 +45,14 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const rec=new SR(); rec.lang='en-US'; // Telugu కి'te-IN'
 rec.onresult=(e)=>{const t=e.results[0][0].transcript;add('YOU: '+t,'user');askGemini(t);};
 micBtn.onclick=()=>{rec.start();micBtn.innerText='LISTENING...';};
-rec.onend=()=>{micBtn.innerText='️';};
+rec.onend=()=>{micBtn.innerText='🎙️';};
 // ===== 5. TEXT-TO-SPEECH (మాట్లాడటం) =====
 let voices=[];
 function loadVoices(){ voices=speechSynthesis.getVoices(); }
 loadVoices();
 speechSynthesis.onvoiceschanged=loadVoices;
 function speak(t){
-const u=new SpeechSynthesisUtterance(t);
-
-u.rate=1.05; u.pitch=0.85;
+const u=new SpeechSynthesisUtterance(t); u.rate=1.05; u.pitch=0.85;
 const v=voices.find(v=>v.lang.startsWith('en'));
 if(v) u.voice=v;
 speechSynthesis.speak(u);
@@ -67,4 +63,3 @@ const t=input.value.trim(); if(!t)return;
 add('YOU: '+t,'user'); input.value=''; askGemini(t);
 };
 function add(t,w){const d=document.createElement('div');d.className='msg
-'+w;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
